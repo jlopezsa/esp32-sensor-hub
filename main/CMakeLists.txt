@@ -1,0 +1,12 @@
+idf_component_register(
+    SRCS 
+        "main.cpp" 
+        "components/lcd/Lcd.cpp"
+        "components/led/Led.cpp"
+        "components/thermistor/Thermistor.cpp"
+    INCLUDE_DIRS 
+        "."
+        "components/lcd"
+        "components/led"
+        "components/thermistor"
+)
