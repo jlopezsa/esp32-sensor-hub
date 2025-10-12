@@ -6,7 +6,7 @@
 #include "freertos/task.h"
 #include "freertos/portmacro.h"
 
-#define LED_GPIO GPIO_NUM_26       // GPIO26
+#define LED_GPIO GPIO_NUM_2        // GPIO26
 #define THERMISTOR_PIN GPIO_NUM_35 // GPIO35
 #define I2C_NUM_0 I2C_NUM_0        // Usar el puerto I2C 0
 #define SDA_PIN GPIO_NUM_21        // GPIO21 para SDA
