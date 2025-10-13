@@ -26,10 +26,20 @@ extern "C" void app_main(void)
     lcd.setCursor(0, 0);
     lcd.print("ESP32 Sensor Hub");
 
-    Dht11Sensor dht(DHT11_DATA); // conecta el DHT11 al pin GPIO4
-    dht.init();
-    float temperature = 0;
-    float humidity = 0;
+    Dht11Sensor dht(DHT11_DATA);
+    esp_err_t dht_init_status = dht.init();
+    if (dht_init_status != ESP_OK)
+    {
+        lcd.setCursor(0, 1);
+        lcd.print("DHT11 ERROR");
+        printf("DHT11 failed to initialize!\n");
+    }
+    else
+    {
+        lcd.setCursor(0, 1);
+        lcd.print("DHT11 OK");
+        printf("DHT11 initialized OK\n");
+    }
 
     vTaskDelay(pdMS_TO_TICKS(2000));
     while (1)
@@ -43,19 +53,22 @@ extern "C" void app_main(void)
         lcd.setCursor(0, 0);
         lcd.print("Temp: " + std::to_string(tempC).substr(0, 5) + " C  ");
 
-        esp_err_t dht_status = dht.read(temperature, humidity);
-
-        if (dht_status == ESP_OK)
+        if (dht.isReady())
         {
-            lcd.setCursor(0, 1); // row 1 = second line
-            std::string humStr = std::to_string(humidity).substr(0, 4);
-            std::string tempStr = std::to_string(temperature).substr(0, 4);
-            lcd.print("T2:" + tempStr + "C H:" + humStr + "%");
-            printf("Temperature: %.1f °C | Humidity: %.1f %%\n", temperature, humidity);
-        }
-        else
-        {
-            printf("Error reading DHT11 sensor\n");
+            float t2 = 0, h2 = 0;
+            if (dht.read(t2, h2) == ESP_OK)
+            {
+                char line2[17];
+                snprintf(line2, sizeof(line2), "T2:%.1fC H:%.1f%%", t2, h2);
+                lcd.setCursor(0, 1);
+                lcd.print(line2);
+            }
+            else
+            {
+                lcd.setCursor(0, 1);
+                lcd.print("DHT11 READ ERR");
+                printf("Error reading DHT11\n");
+            }
         }
         vTaskDelay(pdMS_TO_TICKS(2000));
     }
