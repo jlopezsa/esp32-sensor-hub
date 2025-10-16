@@ -1,13 +1,13 @@
 idf_component_register(
     SRCS 
         "main.cpp" 
-        "components/dht11sensor/Dht11Sensor.cpp"
+        "components/dht11/Dht11.cpp"
         "components/lcd/Lcd.cpp"
         "components/led/Led.cpp"
         "components/thermistor/Thermistor.cpp"
     INCLUDE_DIRS 
         "."
-        "components/dht11sensor"
+        "components/dht11"
         "components/lcd"
         "components/led"
         "components/thermistor"

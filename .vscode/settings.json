@@ -14,5 +14,15 @@
     "--query-driver=C:\\Esp32_Idf\\Espressif\\tools\\xtensa-esp-elf\\esp-14.2.0_20241119\\xtensa-esp-elf\\bin\\xtensa-esp32-elf-gcc.exe",
     "--compile-commands-dir=${workspaceFolder}\\build"
   ],
-  "idf.flashType": "UART"
+  "idf.flashType": "UART",
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "ms-vscode.cpptools",
+  "C_Cpp.clang_format_fallbackStyle": "Google",
+  "C_Cpp.clang_format_style": {
+    "BasedOnStyle": "Google",
+    "IndentWidth": 2,
+    "TabWidth": 2,
+    "UseTab": "Never",
+    "ColumnLimit": 100
+  }
 }
