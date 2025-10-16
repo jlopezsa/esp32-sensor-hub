@@ -51,6 +51,7 @@ esp_err_t Dht11::update()
   return res;
 }
 
+// No se esta utilizando, se deja para posibles usos futuros
 esp_err_t Dht11::read(float &temperature, float &humidity)
 {
   esp_err_t res = dht_read_float_data(DHT_TYPE_DHT11, pin_, &humidity, &temperature);

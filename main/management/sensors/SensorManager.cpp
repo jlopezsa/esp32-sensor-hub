@@ -31,12 +31,13 @@ void SensorManager::updateAll()
   }
 }
 
+// No se esta utilizando, se deja para posibles usos futuros
 std::string SensorManager::getSummary() const
 {
   std::string summary;
   for (auto &sensor : sensors_)
   {
-    summary += sensor->getType() + ": " + sensor->getDataAsString() + "";
+    summary += sensor->getType() + ": " + sensor->getDataAsString() + " | ";
   }
   return summary;
 }

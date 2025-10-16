@@ -15,7 +15,7 @@ class Dht11 : public Sensor
  public:
   explicit Dht11(gpio_num_t pin);
 
-  // Implementa los métodos obligatorios de la interfaz Sensor
+  // Métodos obligatorios de la interfaz Sensor
   esp_err_t init() override;                     // inicializa el sensor
   esp_err_t update() override;                   // lee y actualiza los valores
   std::string getType() const override;          // devuelve el tipo de sensor
