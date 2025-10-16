@@ -5,10 +5,12 @@ idf_component_register(
         "components/lcd/Lcd.cpp"
         "components/led/Led.cpp"
         "components/thermistor/Thermistor.cpp"
+        "management/sensors/SensorManager.cpp"
     INCLUDE_DIRS 
         "."
         "components/dht11"
         "components/lcd"
         "components/led"
         "components/thermistor"
+        "management/sensors"
 )
