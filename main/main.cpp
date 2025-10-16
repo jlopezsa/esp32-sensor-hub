@@ -32,54 +32,49 @@ extern "C" void app_main(void)
 
   // --- Crear y registrar sensores ---
   std::shared_ptr<Dht11> dht = std::make_shared<Dht11>(DHT11_DATA);
-  // std::shared_ptr<Thermistor> thermistor =
-  // std::make_shared<Thermistor>(ADC_UNIT_1, ADC_CHANNEL_7, THERMISTOR_PIN);
+  std::shared_ptr<Thermistor> thermistor =
+      std::make_shared<Thermistor>(ADC_UNIT_1, ADC_CHANNEL_7, THERMISTOR_PIN);
 
   SensorManager manager;
   manager.registerSensor(dht);
-  Thermistor tempSensor(ADC_UNIT_1, ADC_CHANNEL_7, THERMISTOR_PIN);
+  manager.registerSensor(thermistor);
 
   // --- Inicializar todos los sensores ---
   manager.initAll();
-
-  // if (dht_init_status != ESP_OK)
-  // {
-  //   lcd.setCursor(0, 1);
-  //   lcd.print("DHT11 ERROR");
-  //   printf("DHT11 failed to initialize!\n");
-  // }
-  // else
-  // {
-  //   lcd.setCursor(0, 1);
-  //   lcd.print("DHT11 OK");
-  //   printf("DHT11 initialized OK\n");
-  // }
 
   vTaskDelay(pdMS_TO_TICKS(2000));
   while (1)
   {
     led.toggle();
-    float tempC = tempSensor.readCelsius();
-    float tempF = tempSensor.readFahrenheit();
-    printf("Temp: %.2f°C / %.2f°F\n", tempC, tempF);
-
-    lcd.clear();
-    lcd.setCursor(0, 0);
-    lcd.print("Temp: " + std::to_string(tempC).substr(0, 5) + " C  ");
 
     manager.updateAll();
-    std::string summary = manager.getSummary();
 
-    // Mostrar en consola
-    printf("%s\n", summary.c_str());
+    // --- Obtener lecturas ---
+    std::string thermoStr = thermistor->getDataAsString();
+    std::string dhtStr = dht->getDataAsString();
 
-    // Mostrar en el LCD (máx 16 chars por línea)
-    lcd.clear();
-    // lcd.setCursor(0, 0);
-    lcd.setCursor(0, 1);
-    lcd.print(summary.substr(0, 16));  // primera línea
-    // if (summary.size() > 16) lcd.print(summary.substr(16, 16));
+    static std::string prevThermoStr;
+    static std::string prevDhtStr;
 
+    // --- Línea 1: Thermistor ---
+    if (thermoStr != prevThermoStr)  // solo actualiza si cambió
+    {
+      lcd.setCursor(0, 0);
+      lcd.print("                ");  // limpia solo esa línea (16 espacios)
+      lcd.setCursor(0, 0);
+      lcd.print("T1:" + thermoStr);
+      prevThermoStr = thermoStr;
+    }
+
+    // --- Línea 2: DHT11 ---
+    if (dhtStr != prevDhtStr)
+    {
+      lcd.setCursor(0, 1);
+      lcd.print("                ");  // limpia línea 2
+      lcd.setCursor(0, 1);
+      lcd.print("DHT:" + dhtStr);
+      prevDhtStr = dhtStr;
+    }
     vTaskDelay(pdMS_TO_TICKS(2000));
   }
 }

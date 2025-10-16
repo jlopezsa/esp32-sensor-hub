@@ -3,8 +3,12 @@
 #include <cmath>
 #include <cstdio>
 
+#include "esp_log.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+
 Thermistor::Thermistor(adc_unit_t unit, adc_channel_t channel, gpio_num_t gpio)
-    : channel_(channel), gpio_(gpio), cali_enabled_(false)
+    : channel_(channel), gpio_(gpio), cali_enabled_(false), lastTempC_(0.0f)
 {
   adc_oneshot_unit_init_cfg_t unit_cfg = {.unit_id = unit};
   adc_oneshot_new_unit(&unit_cfg, &adc_handle_);
@@ -20,27 +24,58 @@ Thermistor::Thermistor(adc_unit_t unit, adc_channel_t channel, gpio_num_t gpio)
   }
 }
 
+esp_err_t Thermistor::init()
+{
+  // No hay inicialización compleja, pero validamos hardware
+  if (!adc_handle_)
+  {
+    ESP_LOGE(TAG, "ADC not initialized properly");
+    return ESP_FAIL;
+  }
+
+  ESP_LOGI(TAG, "Thermistor initialized on GPIO %d (ADC channel %d)", gpio_, channel_);
+  return ESP_OK;
+}
+
+esp_err_t Thermistor::update()
+{
+  lastTempC_ = readCelsius();
+  ESP_LOGI(TAG, "Temperature: %.2f °C", lastTempC_);
+  return ESP_OK;
+}
+
 float Thermistor::readCelsius()
 {
   int raw = 0, voltage = 0;
   adc_oneshot_read(adc_handle_, channel_, &raw);
-  if (cali_enabled_)
-  {
-    adc_cali_raw_to_voltage(cali_handle_, raw, &voltage);
-  }
-  else
-  {
-    voltage = raw;
-  }
 
-  float Vr = voltage / 1000.0;
-  float Rt = SERIES_RESISTOR * Vr / (3.3 - Vr);
+  if (cali_enabled_)
+    adc_cali_raw_to_voltage(cali_handle_, raw, &voltage);
+  else
+    voltage = raw;
+
+  // Convertir a voltios (si cali_enabled es true, voltage ya viene en mV)
+  float Vr = voltage / 1000.0f;  // en voltios
+  float Rt = SERIES_RESISTOR * Vr / (3.3f - Vr);
+
   float tempK =
-      1.0 / (((log(Rt / NOMINAL_RESISTANCE)) / BETA) + (1.0 / (273.15 + NOMINAL_TEMPERATURE)));
-  return tempK - 273.15;
+      1.0f / (((log(Rt / NOMINAL_RESISTANCE)) / BETA) + (1.0f / (273.15f + NOMINAL_TEMPERATURE)));
+  return tempK - 273.15f;
 }
 
 float Thermistor::readFahrenheit()
 {
   return readCelsius() * 1.8f + 32.0f;
+}
+
+std::string Thermistor::getType() const
+{
+  return "Thermistor";
+}
+
+std::string Thermistor::getDataAsString() const
+{
+  char buf[16];
+  snprintf(buf, sizeof(buf), "%.2fC", lastTempC_);
+  return std::string(buf);
 }

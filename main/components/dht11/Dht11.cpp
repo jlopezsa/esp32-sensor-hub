@@ -69,7 +69,7 @@ esp_err_t Dht11::read(float &temperature, float &humidity)
 
 std::string Dht11::getType() const
 {
-  return "DH";
+  return "DHT11";
 }
 
 std::string Dht11::getDataAsString() const
