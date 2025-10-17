@@ -3,6 +3,7 @@
 #include <cmath>
 #include <cstdio>
 
+#include "../../management/sensors/SensorData.hpp"
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -41,6 +42,7 @@ esp_err_t Thermistor::update()
 {
   lastTempC_ = readCelsius();
   ESP_LOGI(TAG, "Temperature: %.2f °C", lastTempC_);
+  lastData_ = SensorData("Thermistor", "Temperature", lastTempC_, "°C");
   return ESP_OK;
 }
 
@@ -78,4 +80,9 @@ std::string Thermistor::getDataAsString() const
   char buf[16];
   snprintf(buf, sizeof(buf), "%.2fC", lastTempC_);
   return std::string(buf);
+}
+
+SensorData Thermistor::getData() const
+{
+  return lastData_;
 }

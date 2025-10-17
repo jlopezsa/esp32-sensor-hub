@@ -1,5 +1,6 @@
 #include "SensorManager.hpp"
 
+#include "../dht11/Dht11.hpp"
 #include "esp_log.h"
 
 static const char *TAG = "SensorManager";
@@ -24,20 +25,57 @@ void SensorManager::initAll()
 
 void SensorManager::updateAll()
 {
+  latestData_.clear();
   for (auto &sensor : sensors_)
   {
-    esp_err_t res = sensor->update();
-    if (res != ESP_OK) ESP_LOGW(TAG, "%s update failed", sensor->getType().c_str());
+    sensor->update();
+
+    if (sensor->getType() == "DHT11")
+    {
+      auto data1 = sensor->getData();  // temperatura
+      auto dht = std::static_pointer_cast<Dht11>(sensor);
+      auto data2 = dht->getHumidityData();  // humedad
+      latestData_.push_back(data1);
+      latestData_.push_back(data2);
+    }
+    else
+    {
+      latestData_.push_back(sensor->getData());
+    }
   }
 }
 
-// No se esta utilizando, se deja para posibles usos futuros
+std::vector<SensorData> SensorManager::getLatestReadings() const
+{
+  return latestData_;
+}
+
 std::string SensorManager::getSummary() const
 {
   std::string summary;
-  for (auto &sensor : sensors_)
-  {
-    summary += sensor->getType() + ": " + sensor->getDataAsString() + " | ";
-  }
+  for (auto &d : latestData_) summary += d.sensorId + ": " + d.toString() + " | ";
   return summary;
 }
+
+std::string SensorManager::getJSONSummary() const
+{
+  std::string json = "[";
+  for (size_t i = 0; i < latestData_.size(); ++i)
+  {
+    json += latestData_[i].toJSON();
+    if (i < latestData_.size() - 1) json += ",";
+  }
+  json += "]";
+  return json;
+}
+
+// No se esta utilizando, se deja para posibles usos futuros
+// std::string SensorManager::getSummary() const
+// {
+//   std::string summary;
+//   for (auto &sensor : sensors_)
+//   {
+//     summary += sensor->getType() + ": " + sensor->getDataAsString() + " | ";
+//   }
+//   return summary;
+// }

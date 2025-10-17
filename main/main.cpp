@@ -41,8 +41,8 @@ extern "C" void app_main(void)
 
   // --- Inicializar todos los sensores ---
   manager.initAll();
-
   vTaskDelay(pdMS_TO_TICKS(2000));
+
   while (1)
   {
     led.toggle();
@@ -75,6 +75,9 @@ extern "C" void app_main(void)
       lcd.print("DHT:" + dhtStr);
       prevDhtStr = dhtStr;
     }
+
+    // --- Mostrar resumen JSON opcional ---
+    printf("JSON Summary: %s\n", manager.getJSONSummary().c_str());
     vTaskDelay(pdMS_TO_TICKS(2000));
   }
 }

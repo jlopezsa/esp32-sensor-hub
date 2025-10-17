@@ -1,6 +1,7 @@
 #pragma once
 #include <string>
 
+#include "SensorData.hpp"
 #include "esp_err.h"
 
 // Interface base para todos los sensores
@@ -20,4 +21,7 @@ class Sensor
 
   // Devuelve el último valor leído (opcional)
   virtual std::string getDataAsString() const = 0;
+
+  // Método para retornar la última lectura estructurada
+  virtual SensorData getData() const = 0;
 };

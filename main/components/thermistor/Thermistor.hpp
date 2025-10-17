@@ -3,6 +3,7 @@
 #include <string>
 
 #include "../../management/sensors/Sensor.hpp"
+#include "../../management/sensors/SensorData.hpp"
 #include "driver/gpio.h"
 #include "esp_adc/adc_oneshot.h"
 #include "esp_err.h"
@@ -18,6 +19,9 @@ class Thermistor : public Sensor
   std::string getType() const override;
   std::string getDataAsString() const override;
 
+  // Método para retornar la última lectura estructurada
+  SensorData getData() const override;
+
   // Métodos específicos del termistor
   float readCelsius();
   float readFahrenheit();
@@ -31,6 +35,7 @@ class Thermistor : public Sensor
 
   // Última lectura almacenada
   float lastTempC_;
+  SensorData lastData_;
 
   static constexpr float BETA = 3950.0;
   static constexpr float SERIES_RESISTOR = 10000.0;
