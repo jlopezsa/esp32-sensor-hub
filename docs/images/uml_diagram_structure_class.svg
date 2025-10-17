@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="1027px" preserveAspectRatio="none" style="width:809px;height:1027px;background:#FFFFFF;" version="1.1" viewBox="0 0 809 1027" width="809px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="26.2969" id="_title" style="stroke:none;stroke-width:1.0;" width="430" x="182.5" y="5"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="420" x="187.5" y="22.9951">ESP32 Sensor Hub - Class Diagram (with SensorData)</text><!--MD5=[97d46ae094d28e0d28828e4b8046fed1]
+class Sensor--><g id="elem_Sensor"><rect codeLine="4" fill="#F1F1F1" height="129.4844" id="Sensor" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="232" x="274" y="299.2969"/><ellipse cx="361.25" cy="315.2969" fill="#A9DCDF" rx="11" ry="11" style="stroke:#181818;stroke-width:1.0;"/><path d="M361.3594,310.6406 L360.2031,315.7188 L362.5313,315.7188 L361.3594,310.6406 Z M359.875,308.4063 L362.8594,308.4063 L366.2188,320.7969 L363.7656,320.7969 L363,317.7344 L359.7188,317.7344 L358.9688,320.7969 L356.5313,320.7969 L359.875,308.4063 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="14" font-style="italic" lengthAdjust="spacing" textLength="49" x="381.75" y="320.1436">Sensor</text><line style="stroke:#181818;stroke-width:0.5;" x1="275" x2="505" y1="331.2969" y2="331.2969"/><line style="stroke:#181818;stroke-width:0.5;" x1="275" x2="505" y1="339.2969" y2="339.2969"/><ellipse cx="285" cy="352.9453" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="107" x="294" y="356.292">init() : esp_err_t</text><ellipse cx="285" cy="369.2422" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="136" x="294" y="372.5889">update() : esp_err_t</text><ellipse cx="285" cy="385.5391" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="151" x="294" y="388.8857">getType() : std::string</text><ellipse cx="285" cy="401.8359" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="206" x="294" y="405.1826">getDataAsString() : std::string</text><ellipse cx="285" cy="418.1328" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="159" x="294" y="421.4795">getData() : SensorData</text></g><!--MD5=[bb72a8bd35529e3b3f31362a110a0a08]
+class SensorData--><g id="elem_SensorData"><rect codeLine="13" fill="#F1F1F1" height="227.2656" id="SensorData" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="361" x="335.5" y="793.2969"/><ellipse cx="471.25" cy="809.2969" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1.0;"/><path d="M474.2188,814.9375 Q473.6406,815.2344 473,815.375 Q472.3594,815.5313 471.6563,815.5313 Q469.1563,815.5313 467.8281,813.8906 Q466.5156,812.2344 466.5156,809.1094 Q466.5156,805.9844 467.8281,804.3281 Q469.1563,802.6719 471.6563,802.6719 Q472.3594,802.6719 473,802.8281 Q473.6563,802.9844 474.2188,803.2813 L474.2188,806 Q473.5938,805.4219 473,805.1563 Q472.4063,804.875 471.7813,804.875 Q470.4375,804.875 469.75,805.9531 Q469.0625,807.0156 469.0625,809.1094 Q469.0625,811.2031 469.75,812.2813 Q470.4375,813.3438 471.7813,813.3438 Q472.4063,813.3438 473,813.0781 Q473.5938,812.7969 474.2188,812.2188 L474.2188,814.9375 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="81" x="491.75" y="814.1436">SensorData</text><line style="stroke:#181818;stroke-width:0.5;" x1="336.5" x2="695.5" y1="825.2969" y2="825.2969"/><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="343.5" y="835.9453"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="144" x="355.5" y="842.292">sensorId : std::string</text><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="343.5" y="852.2422"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="114" x="355.5" y="858.5889">type : std::string</text><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="343.5" y="868.5391"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="78" x="355.5" y="874.8857">value : float</text><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="343.5" y="884.8359"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="110" x="355.5" y="891.1826">unit : std::string</text><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="343.5" y="901.1328"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="142" x="355.5" y="907.4795">timestamp : uint64_t</text><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="343.5" y="917.4297"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="86" x="355.5" y="923.7764">isValid : bool</text><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="343.5" y="933.7266"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="100" x="355.5" y="940.0732">errorCode : int</text><line style="stroke:#181818;stroke-width:0.5;" x1="336.5" x2="695.5" y1="947.375" y2="947.375"/><ellipse cx="346.5" cy="961.0234" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="87" x="355.5" y="964.3701">reset() : void</text><ellipse cx="346.5" cy="977.3203" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="335" x="355.5" y="980.667">update(newValue: float, valid: bool, err: int) : void</text><ellipse cx="346.5" cy="993.6172" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="148" x="355.5" y="996.9639">toString() : std::string</text><ellipse cx="346.5" cy="1009.9141" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="141" x="355.5" y="1013.2607">toJSON() : std::string</text></g><!--MD5=[8814e9088b21d93f0a8f6ddcb18a2c96]
+class Dht11--><g id="elem_Dht11"><rect codeLine="28" fill="#F1F1F1" height="210.9688" id="Dht11" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="232" x="7" y="505.2969"/><ellipse cx="97.25" cy="521.2969" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1.0;"/><path d="M100.2188,526.9375 Q99.6406,527.2344 99,527.375 Q98.3594,527.5313 97.6563,527.5313 Q95.1563,527.5313 93.8281,525.8906 Q92.5156,524.2344 92.5156,521.1094 Q92.5156,517.9844 93.8281,516.3281 Q95.1563,514.6719 97.6563,514.6719 Q98.3594,514.6719 99,514.8281 Q99.6563,514.9844 100.2188,515.2813 L100.2188,518 Q99.5938,517.4219 99,517.1563 Q98.4063,516.875 97.7813,516.875 Q96.4375,516.875 95.75,517.9531 Q95.0625,519.0156 95.0625,521.1094 Q95.0625,523.2031 95.75,524.2813 Q96.4375,525.3438 97.7813,525.3438 Q98.4063,525.3438 99,525.0781 Q99.5938,524.7969 100.2188,524.2188 L100.2188,526.9375 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="43" x="117.75" y="526.1436">Dht11</text><line style="stroke:#181818;stroke-width:0.5;" x1="8" x2="238" y1="537.2969" y2="537.2969"/><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="15" y="547.9453"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="121" x="27" y="554.292">pin_ : gpio_num_t</text><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="15" y="564.2422"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="88" x="27" y="570.5889">ready_ : bool</text><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="15" y="580.5391"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="135" x="27" y="586.8857">temperature_ : float</text><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="15" y="596.8359"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="107" x="27" y="603.1826">humidity_ : float</text><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="15" y="613.1328"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="157" x="27" y="619.4795">lastData_ : SensorData</text><line style="stroke:#181818;stroke-width:0.5;" x1="8" x2="238" y1="626.7813" y2="626.7813"/><ellipse cx="18" cy="640.4297" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="107" x="27" y="643.7764">init() : esp_err_t</text><ellipse cx="18" cy="656.7266" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="136" x="27" y="660.0732">update() : esp_err_t</text><ellipse cx="18" cy="673.0234" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="151" x="27" y="676.3701">getType() : std::string</text><ellipse cx="18" cy="689.3203" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="206" x="27" y="692.667">getDataAsString() : std::string</text><ellipse cx="18" cy="705.6172" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="159" x="27" y="708.9639">getData() : SensorData</text></g><!--MD5=[8d393a2c0563172f2f672e99fff97002]
+class Thermistor--><g id="elem_Thermistor"><rect codeLine="41" fill="#F1F1F1" height="210.9688" id="Thermistor" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="232" x="274" y="505.2969"/><ellipse cx="348.25" cy="521.2969" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1.0;"/><path d="M351.2188,526.9375 Q350.6406,527.2344 350,527.375 Q349.3594,527.5313 348.6563,527.5313 Q346.1563,527.5313 344.8281,525.8906 Q343.5156,524.2344 343.5156,521.1094 Q343.5156,517.9844 344.8281,516.3281 Q346.1563,514.6719 348.6563,514.6719 Q349.3594,514.6719 350,514.8281 Q350.6563,514.9844 351.2188,515.2813 L351.2188,518 Q350.5938,517.4219 350,517.1563 Q349.4063,516.875 348.7813,516.875 Q347.4375,516.875 346.75,517.9531 Q346.0625,519.0156 346.0625,521.1094 Q346.0625,523.2031 346.75,524.2813 Q347.4375,525.3438 348.7813,525.3438 Q349.4063,525.3438 350,525.0781 Q350.5938,524.7969 351.2188,524.2188 L351.2188,526.9375 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="75" x="368.75" y="526.1436">Thermistor</text><line style="stroke:#181818;stroke-width:0.5;" x1="275" x2="505" y1="537.2969" y2="537.2969"/><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="282" y="547.9453"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="174" x="294" y="554.292">channel_ : adc_channel_t</text><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="282" y="564.2422"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="130" x="294" y="570.5889">gpio_ : gpio_num_t</text><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="282" y="580.5391"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="135" x="294" y="586.8857">cali_enabled_ : bool</text><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="282" y="596.8359"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="123" x="294" y="603.1826">lastTempC_ : float</text><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="282" y="613.1328"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="157" x="294" y="619.4795">lastData_ : SensorData</text><line style="stroke:#181818;stroke-width:0.5;" x1="275" x2="505" y1="626.7813" y2="626.7813"/><ellipse cx="285" cy="640.4297" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="107" x="294" y="643.7764">init() : esp_err_t</text><ellipse cx="285" cy="656.7266" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="136" x="294" y="660.0732">update() : esp_err_t</text><ellipse cx="285" cy="673.0234" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="151" x="294" y="676.3701">getType() : std::string</text><ellipse cx="285" cy="689.3203" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="206" x="294" y="692.667">getDataAsString() : std::string</text><ellipse cx="285" cy="705.6172" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="159" x="294" y="708.9639">getData() : SensorData</text></g><!--MD5=[8f3d8adff9ad2b985414c35fa480e3b0]
+class SensorManager--><g id="elem_SensorManager"><rect codeLine="55" fill="#F1F1F1" height="178.375" id="SensorManager" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="419" x="265.5" y="44.2969"/><ellipse cx="416.25" cy="60.2969" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1.0;"/><path d="M419.2188,65.9375 Q418.6406,66.2344 418,66.375 Q417.3594,66.5313 416.6563,66.5313 Q414.1563,66.5313 412.8281,64.8906 Q411.5156,63.2344 411.5156,60.1094 Q411.5156,56.9844 412.8281,55.3281 Q414.1563,53.6719 416.6563,53.6719 Q417.3594,53.6719 418,53.8281 Q418.6563,53.9844 419.2188,54.2813 L419.2188,57 Q418.5938,56.4219 418,56.1563 Q417.4063,55.875 416.7813,55.875 Q415.4375,55.875 414.75,56.9531 Q414.0625,58.0156 414.0625,60.1094 Q414.0625,62.2031 414.75,63.2813 Q415.4375,64.3438 416.7813,64.3438 Q417.4063,64.3438 418,64.0781 Q418.5938,63.7969 419.2188,63.2188 L419.2188,65.9375 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="109" x="436.75" y="65.1436">SensorManager</text><line style="stroke:#181818;stroke-width:0.5;" x1="266.5" x2="683.5" y1="76.2969" y2="76.2969"/><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="273.5" y="86.9453"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="354" x="285.5" y="93.292">sensors_ : std::vector&lt;std::shared_ptr&lt;Sensor&gt;&gt;</text><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1.0;" width="6" x="273.5" y="103.2422"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="270" x="285.5" y="109.5889">latestData_ : std::vector&lt;SensorData&gt;</text><line style="stroke:#181818;stroke-width:0.5;" x1="266.5" x2="683.5" y1="116.8906" y2="116.8906"/><ellipse cx="276.5" cy="130.5391" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="393" x="285.5" y="133.8857">registerSensor(sensor : std::shared_ptr&lt;Sensor&gt;) : void</text><ellipse cx="276.5" cy="146.8359" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="86" x="285.5" y="150.1826">initAll() : void</text><ellipse cx="276.5" cy="163.1328" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="115" x="285.5" y="166.4795">updateAll() : void</text><ellipse cx="276.5" cy="179.4297" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="181" x="285.5" y="182.7764">getSummary() : std::string</text><ellipse cx="276.5" cy="195.7266" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="214" x="285.5" y="199.0732">getJSONSummary() : std::string</text><ellipse cx="276.5" cy="212.0234" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="333" x="285.5" y="215.3701">getLatestReadings() : std::vector&lt;SensorData&gt;</text></g><g id="elem_GMN123"><path d="M612,583.2969 L612,638.6953 A0,0 0 0 0 612,638.6953 L685.71,638.6953 L589.21,793.1169 L693.71,638.6953 L802,638.6953 A0,0 0 0 0 802,638.6953 L802,593.2969 L792,583.2969 L612,583.2969 A0,0 0 0 0 612,583.2969 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M792,583.2969 L792,593.2969 L802,593.2969 L792,583.2969 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="151" x="618" y="600.3638">Data container for each</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="128" x="618" y="615.4966">sensor reading, with</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="169" x="618" y="630.6294">timestamp and metadata.</text></g><!--MD5=[ece86607a603eeb963b006f7db5b9a32]
+reverse link Sensor to Dht11--><g id="link_Sensor_Dht11"><path codeLine="67" d="M305.81,442.0469 C284,462.0569 260.15,483.9469 237.09,505.1069 " fill="none" id="Sensor-backto-Dht11" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="none" points="301.08,436.8969,320.55,428.5269,310.54,447.2069,301.08,436.8969" style="stroke:#181818;stroke-width:1.0;"/></g><!--MD5=[c1aeb28a9292ec33621a71a6cdf78b80]
+reverse link Sensor to Thermistor--><g id="link_Sensor_Thermistor"><path codeLine="68" d="M390,448.7569 C390,466.8969 390,486.2869 390,505.1069 " fill="none" id="Sensor-backto-Thermistor" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="none" points="383,448.5269,390,428.5269,397,448.5269,383,448.5269" style="stroke:#181818;stroke-width:1.0;"/></g><!--MD5=[74ab5dae10c5cb2fea85c83c188dee1e]
+link SensorManager to Sensor--><g id="link_SensorManager_Sensor"><path codeLine="70" d="M442.26,222.3169 C433.35,246.2569 423.84,271.8269 415.41,294.4969 " fill="none" id="SensorManager-to-Sensor" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="413.62,299.2869,420.5066,292.246,415.3631,294.6005,413.0085,289.457,413.62,299.2869" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#000000" points="433.2568,265.5496,439.1648,258.0967,433.6558,256.0474,433.2568,265.5496" style="stroke:#000000;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="60" x="444" y="265.3638">manages</text></g><!--MD5=[58e690392809f08572d452bf69785715]
+link SensorManager to SensorData--><g id="link_SensorManager_SensorData"><path codeLine="71" d="M506.96,222.6169 C514.09,247.0969 520.33,273.9269 523,299.2969 C540.79,468.4369 533.35,665.5669 525.43,788.0469 " fill="none" id="SensorManager-to-SensorData" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="525.1,793.0969,529.6832,784.3794,525.4288,788.1077,521.7005,783.8533,525.1,793.0969" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#000000" points="538.1632,471.8606,540.8053,462.7244,534.9306,462.9163,538.1632,471.8606" style="stroke:#000000;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="40" x="547" y="471.3638">stores</text></g><!--MD5=[6eb48f64e743e6482cd8203dc6161c8a]
+link Dht11 to SensorData--><g id="link_Dht11_SensorData"><path codeLine="73" d="M239.23,703.5069 C244.88,707.8469 250.5,712.1369 256,716.2969 C287.86,740.4169 322.22,765.8469 355.19,789.9869 " fill="none" id="Dht11-to-SensorData" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="359.62,793.2269,354.7173,784.685,355.5844,790.275,349.9943,791.142,359.62,793.2269" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#000000" points="322.0081,757.8524,316.5143,750.0891,313.0004,754.8009,322.0081,757.8524" style="stroke:#000000;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="30" x="327" y="759.3638">uses</text></g><!--MD5=[7914070e8d10a1c8734134a2575f4f98]
+link Thermistor to SensorData--><g id="link_Thermistor_SensorData"><path codeLine="74" d="M434.96,716.6969 C444.93,739.9569 455.56,764.7669 465.73,788.4869 " fill="none" id="Thermistor-to-SensorData" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="467.75,793.2269,467.8702,783.3788,465.7752,788.6334,460.5206,786.5384,467.75,793.2269" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#000000" points="459.9698,759.4589,459.1077,749.9875,453.7052,752.3031,459.9698,759.4589" style="stroke:#000000;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="30" x="467" y="759.3638">uses</text></g><!--MD5=[b86bbaab054eb96673d3ee0e3b0a9fde]
+@startuml
+title ESP32 Sensor Hub - Class Diagram (with SensorData)
+
+' === ABSTRACT CLASS ===
+abstract class Sensor {
+    +init() : esp_err_t
+    +update() : esp_err_t
+    +getType() : std::string
+    +getDataAsString() : std::string
+    +getData() : SensorData
+}
+
+' === DATA STRUCT ===
+class SensorData {
+    -sensorId : std::string
+    -type : std::string
+    -value : float
+    -unit : std::string
+    -timestamp : uint64_t
+    -isValid : bool
+    -errorCode : int
+    +reset() : void
+    +update(newValue: float, valid: bool, err: int) : void
+    +toString() : std::string
+    +toJSON() : std::string
+}
+
+' === SENSOR IMPLEMENTATIONS ===
+class Dht11 {
+    -pin_ : gpio_num_t
+    -ready_ : bool
+    -temperature_ : float
+    -humidity_ : float
+    -lastData_ : SensorData
+    +init() : esp_err_t
+    +update() : esp_err_t
+    +getType() : std::string
+    +getDataAsString() : std::string
+    +getData() : SensorData
+}
+
+class Thermistor {
+    -channel_ : adc_channel_t
+    -gpio_ : gpio_num_t
+    -cali_enabled_ : bool
+    -lastTempC_ : float
+    -lastData_ : SensorData
+    +init() : esp_err_t
+    +update() : esp_err_t
+    +getType() : std::string
+    +getDataAsString() : std::string
+    +getData() : SensorData
+}
+
+' === SENSOR MANAGER ===
+class SensorManager {
+    -sensors_ : std::vector<std::shared_ptr<Sensor>>
+    -latestData_ : std::vector<SensorData>
+    +registerSensor(sensor : std::shared_ptr<Sensor>) : void
+    +initAll() : void
+    +updateAll() : void
+    +getSummary() : std::string
+    +getJSONSummary() : std::string
+    +getLatestReadings() : std::vector<SensorData>
+}
+
+' === RELATIONSHIPS ===
+Sensor <|- - Dht11
+Sensor <|- - Thermistor
+
+SensorManager - -> Sensor : manages >
+SensorManager - -> SensorData : stores >
+
+Dht11 - -> SensorData : uses >
+Thermistor - -> SensorData : uses >
+
+note top of SensorData
+  Data container for each
+  sensor reading, with
+  timestamp and metadata.
+end note
+@enduml
+
+@startuml
+title ESP32 Sensor Hub - Class Diagram (with SensorData)
+
+abstract class Sensor {
+    +init() : esp_err_t
+    +update() : esp_err_t
+    +getType() : std::string
+    +getDataAsString() : std::string
+    +getData() : SensorData
+}
+
+class SensorData {
+    -sensorId : std::string
+    -type : std::string
+    -value : float
+    -unit : std::string
+    -timestamp : uint64_t
+    -isValid : bool
+    -errorCode : int
+    +reset() : void
+    +update(newValue: float, valid: bool, err: int) : void
+    +toString() : std::string
+    +toJSON() : std::string
+}
+
+class Dht11 {
+    -pin_ : gpio_num_t
+    -ready_ : bool
+    -temperature_ : float
+    -humidity_ : float
+    -lastData_ : SensorData
+    +init() : esp_err_t
+    +update() : esp_err_t
+    +getType() : std::string
+    +getDataAsString() : std::string
+    +getData() : SensorData
+}
+
+class Thermistor {
+    -channel_ : adc_channel_t
+    -gpio_ : gpio_num_t
+    -cali_enabled_ : bool
+    -lastTempC_ : float
+    -lastData_ : SensorData
+    +init() : esp_err_t
+    +update() : esp_err_t
+    +getType() : std::string
+    +getDataAsString() : std::string
+    +getData() : SensorData
+}
+
+class SensorManager {
+    -sensors_ : std::vector<std::shared_ptr<Sensor>>
+    -latestData_ : std::vector<SensorData>
+    +registerSensor(sensor : std::shared_ptr<Sensor>) : void
+    +initAll() : void
+    +updateAll() : void
+    +getSummary() : std::string
+    +getJSONSummary() : std::string
+    +getLatestReadings() : std::vector<SensorData>
+}
+
+Sensor <|- - Dht11
+Sensor <|- - Thermistor
+
+SensorManager - -> Sensor : manages >
+SensorManager - -> SensorData : stores >
+
+Dht11 - -> SensorData : uses >
+Thermistor - -> SensorData : uses >
+
+note top of SensorData
+  Data container for each
+  sensor reading, with
+  timestamp and metadata.
+end note
+@enduml
+
+PlantUML version 1.2022.7(Mon Aug 22 17:01:30 UTC 2022)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: en
+Country: null
+--></g></svg>
