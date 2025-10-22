@@ -10,6 +10,7 @@
 #include "freertos/portmacro.h"
 #include "freertos/task.h"
 #include "management/sensors/SensorManager.hpp"
+#include "management/wifi_provisioning/WiFiProvisioningManager.hpp"
 
 #define LED_GPIO GPIO_NUM_2         // GPIO26
 #define THERMISTOR_PIN GPIO_NUM_35  // GPIO35
@@ -20,6 +21,10 @@
 
 extern "C" void app_main(void)
 {
+  printf("... WiFi Provisioning Manager ... \n");
+  WiFiProvisioningManager wifiManager;
+  wifiManager.init();
+  wifiManager.waitForCredentials();
   printf("... ESP32 Sensor Hub ... \n");
 
   Led led(LED_GPIO);
