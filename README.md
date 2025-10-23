@@ -15,4 +15,7 @@ It functions as a **central hub** that integrates multiple environmental sensors
 
 ---
 ### 📘 ESP32 Sensor Hub - UML Diagram
-![ESP32 Sensor Hub UML](docs/images/uml_diagram_structure_class.svg)
+![ESP32 Sensor Hub UML](docs/images/uml_class_full.svg)
+
+### 📘 Sequence UML Diagram
+![ESP32 Sensor Hub UML](docs/images/uml_sequence_ble_wifi.svg)

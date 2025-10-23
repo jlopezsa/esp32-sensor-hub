@@ -6,6 +6,7 @@ idf_component_register(
         "components/led/Led.cpp"
         "components/thermistor/Thermistor.cpp"
         "management/sensors/SensorManager.cpp"
+        "management/wifi_connector/WiFiConnector.cpp"
     INCLUDE_DIRS 
         "."
         "components/dht11"
@@ -13,4 +14,5 @@ idf_component_register(
         "components/led"
         "components/thermistor"
         "management/sensors"
+        "management/wifi_connector"
 )

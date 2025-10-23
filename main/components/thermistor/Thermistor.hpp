@@ -42,5 +42,5 @@ class Thermistor : public Sensor
   static constexpr float NOMINAL_RESISTANCE = 10000.0;
   static constexpr float NOMINAL_TEMPERATURE = 25.0;
 
-  static constexpr const char *TAG = "Thermistor";
+  static constexpr const char* TAG = "Thermistor";
 };
