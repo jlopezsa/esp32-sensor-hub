@@ -24,21 +24,9 @@
 extern "C" void app_main(void)
 {
   printf("... WiFi Provisioning Manager ... \n");
-  WiFiConnector wifi("Tartarugos", "Floripa20151106");
+  WiFiConnector wifi("your_ssid", "your_password");
   wifi.connect();
-  // WiFiProvisioningManager wifiManager;
-  // wifiManager.init();
-  // wifiManager.waitForCredentials();
-  // esp_err_t ret = nvs_flash_init();
-  // if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND)
-  // {
-  //   ESP_ERROR_CHECK(nvs_flash_erase());
-  //   ret = nvs_flash_init();
-  // }
-  // ESP_ERROR_CHECK(ret);
-  // WiFiProvisioningManager wifiManager;
-  // wifiManager.beginProvisioning("ESP32_Device", "mypassword");
-  // wifiManager.waitForProvisioning();
+
   printf("... ESP32 Sensor Hub ... \n");
 
   Led led(LED_GPIO);
