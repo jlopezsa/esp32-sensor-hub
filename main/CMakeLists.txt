@@ -6,7 +6,7 @@ idf_component_register(
         "components/led/Led.cpp"
         "components/thermistor/Thermistor.cpp"
         "management/sensors/SensorManager.cpp"
-        "management/wifi_provisioning/WiFiProvisioningManager.cpp"
+        "management/wifi_connector/WiFiConnector.cpp"
     INCLUDE_DIRS 
         "."
         "components/dht11"
@@ -14,13 +14,5 @@ idf_component_register(
         "components/led"
         "components/thermistor"
         "management/sensors"
-        "management/wifi_provisioning"
-    REQUIRES 
-        wifi_provisioning 
-        bt 
-        esp_wifi 
-        esp_event 
-        esp_netif 
-        nvs_flash 
-        esp_adc
+        "management/wifi_connector"
 )

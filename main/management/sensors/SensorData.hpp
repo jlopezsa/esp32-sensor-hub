@@ -24,7 +24,7 @@ struct SensorData
   }
 
   // Inicializador rápido
-  SensorData(const std::string &id, const std::string &t, float v, const std::string &u,
+  SensorData(const std::string& id, const std::string& t, float v, const std::string& u,
              bool valid = true, int err = 0)
       : sensorId(id),
         type(t),

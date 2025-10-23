@@ -10,7 +10,9 @@
 #include "freertos/portmacro.h"
 #include "freertos/task.h"
 #include "management/sensors/SensorManager.hpp"
+#include "management/wifi_connector/WiFiConnector.hpp"
 #include "management/wifi_provisioning/WiFiProvisioningManager.hpp"
+// #include "nvs_flash.h"
 
 #define LED_GPIO GPIO_NUM_2         // GPIO26
 #define THERMISTOR_PIN GPIO_NUM_35  // GPIO35
@@ -22,9 +24,21 @@
 extern "C" void app_main(void)
 {
   printf("... WiFi Provisioning Manager ... \n");
-  WiFiProvisioningManager wifiManager;
-  wifiManager.init();
-  wifiManager.waitForCredentials();
+  WiFiConnector wifi("Tartarugos", "Floripa20151106");
+  wifi.connect();
+  // WiFiProvisioningManager wifiManager;
+  // wifiManager.init();
+  // wifiManager.waitForCredentials();
+  // esp_err_t ret = nvs_flash_init();
+  // if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND)
+  // {
+  //   ESP_ERROR_CHECK(nvs_flash_erase());
+  //   ret = nvs_flash_init();
+  // }
+  // ESP_ERROR_CHECK(ret);
+  // WiFiProvisioningManager wifiManager;
+  // wifiManager.beginProvisioning("ESP32_Device", "mypassword");
+  // wifiManager.waitForProvisioning();
   printf("... ESP32 Sensor Hub ... \n");
 
   Led led(LED_GPIO);
