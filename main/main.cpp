@@ -11,8 +11,6 @@
 #include "freertos/task.h"
 #include "management/sensors/SensorManager.hpp"
 #include "management/wifi_connector/WiFiConnector.hpp"
-#include "management/wifi_provisioning/WiFiProvisioningManager.hpp"
-// #include "nvs_flash.h"
 
 #define LED_GPIO GPIO_NUM_2         // GPIO26
 #define THERMISTOR_PIN GPIO_NUM_35  // GPIO35
